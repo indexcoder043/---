@@ -1,1 +1,721 @@
 
+Александр Осташков (17:15):
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibe Academy — Учись создавать с AI</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#09090f;
+  --panel:#12121c;
+  --panel2:#191927;
+  --text:#f4f2ff;
+  --muted:#9291a6;
+  --purple:#9b7bff;
+  --border:#29283b;
+  --green:#66dfac;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,sans-serif;
+  min-height:100vh;
+}
+button {font:inherit;cursor:pointer}
+a {color:inherit;text-decoration:none}
+.layout {
+  display:flex;
+  min-height:100vh;
+}
+.sidebar {
+  width:245px;
+  padding:28px 18px;
+  border-right:1px solid var(--border);
+  position:fixed;
+  top:0;bottom:0;
+  background:#0d0d15;
+}
+.logo {
+  font-size:21px;font-weight:800;
+  margin-bottom:48px;
+}
+.logo span {color:var(--purple)}
+.nav-label {
+  color:var(--muted);
+  font-size:11px;
+  margin:25px 10px 12px;
+  letter-spacing:1.5px;
+}
+.nav button {
+  width:100%;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  text-align:left;
+  padding:13px;
+  border-radius:10px;
+  margin:3px 0;
+  font-size:13px;
+}
+.nav button:hover,.nav button.active {
+  background:#242039;
+  color:#c2aaff;
+}
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:35px 5%;
+  max-width:1500px;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:38px;
+}
+.user {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:9px 16px;
+  font-size:12px;
+}
+.page {display:none}
+.page.active {display:block}
+h1 {
+  font-size:clamp(29px,5vw,47px);
+  line-height:1.15;
+  letter-spacing:-2px;
+}
+h1 span {
+  color:var(--purple);
+}
+.subtitle {
+  color:var(--muted);
+  line-height:1.7;
+  font-size:14px;
+  margin-top:15px;
+}
+.hero {
+  background:linear-gradient(120deg,#211a3e,#151323 65%,#241a37);
+  border:1px solid #41305f;
+  border-radius:20px;
+  padding:45px;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after {
+  content:"✳";
+  position:absolute;
+  right:50px;top:15px;
+  font-size:180px;
+  color:#9b7bff;
+  opacity:.12;
+}
+.primary {
+  background:var(--purple);
+  color:white;
+  border:0;
+  border-radius:10px;
+  padding:14px 21px;
+  font-weight:700;
+  font-size:13px;
+  margin-top:26px;
+}
+.primary:hover {background:#8663ee}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:22px 0 38px;
+}
+.stat,.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:22px;
+}
+.stat strong {
+  display:block;
+  font-size:26px;
+  margin-bottom:8px;
+}
+.stat small,.muted {color:var(--muted)}
+.section-title {
+  font-size:21px;
+  margin:32px 0 18px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+.card {
+  transition:.2s;
+}
+.card:hover {
+  border-color:#795bc2;
+  transform:translateY(-2px);
+}
+.card-icon {
+  width:43px;height:43px;
+  border-radius:12px;
+  background:#28203e;
+  display:grid;
+  place-items:center;
+  font-size:20px;
+  margin-bottom:17px;
+}
+.card h3 {font-size:15px;margin-bottom:9px}
+.card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+.tag {
+  display:inline-block;
+  color:#c0aaff;
+  background:#28203e;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:10px;
+  margin-top:15px;
+}
+.lesson-list {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.lesson {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  padding:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.lesson .number {
+  background:#29223e;
+  color:#c2aaff;
+  padding:12px;
+  border-radius:10px;
+}
+.lesson-info {flex:1}
+.lesson-info strong {font-size:13px}
+.lesson-info p {
+  font-size:11px;color:var(--muted);
+  margin-top:5px;
+}
+.small-btn {
+  background:#29213f;
+  color:#c3aaff;
+  border:0;
+  border-radius:8px;
+  padding:10px
+
+Александр Осташков (17:15):
+13px;
+  font-size:11px;
+}
+.progress {
+  height:8px;
+  background:#29283a;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:12px;
+}
+.progress div {
+  height:100%;
+  background:var(--purple);
+  width:0%;
+  transition:.3s;
+}
+.content-box {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:28px;
+  border-radius:16px;
+  margin-top:20px;
+  line-height:1.8;
+}
+.content-box h3 {margin-bottom:13px}
+.content-box p {
+  color:#b5b3c8;
+  font-size:13px;
+  margin:12px 0;
+}
+.code {
+  background:#080810;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:18px;
+  font-family:monospace;
+  color:#c5aaff;
+  font-size:12px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:15px 0;
+}
+textarea {
+  width:100%;
+  min-height:140px;
+  resize:vertical;
+  background:#080810;
+  color:white;
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:15px;
+  font:13px Inter,sans-serif;
+  line-height:1.7;
+}
+textarea:focus {
+  outline:1px solid var(--purple);
+}
+.quiz-option {
+  display:block;
+  width:100%;
+  background:#1b1a29;
+  color:white;
+  border:1px solid var(--border);
+  padding:15px;
+  border-radius:9px;
+  text-align:left;
+  margin:10px 0;
+  font-size:13px;
+}
+.quiz-option:hover {border-color:var(--purple)}
+.feedback {margin-top:15px;font-size:13px}
+footer {
+  color:#626176;
+  font-size:11px;
+  text-align:center;
+  padding:50px 0 20px;
+}
+@media(max-width:750px) {
+  .sidebar {
+    width:100%;
+    height:65px;
+    top:auto;bottom:0;
+    z-index:10;
+    padding:5px;
+    border-top:1px solid var(--border);
+    border-right:0;
+  }
+  .logo,.nav-label {display:none}
+  .nav {
+    display:flex;
+    justify-content:space-around;
+  }
+  .nav button {
+    width:auto;
+    padding:12px 9px;
+    font-size:10px;
+    text-align:center;
+  }
+  .main {
+    margin:0;
+    width:100%;
+    padding:22px 17px 95px;
+  }
+  .hero {padding:28px 22px}
+  .hero:after {right:5px;font-size:100px}
+  .stats {gap:8px}
+  .stat {padding:13px}
+  .stat strong {font-size:20px}
+  .grid {grid-template-columns:1fr}
+  .topbar {margin-bottom:25px}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="logo">VIBE<span>.</span>ACADEMY</div>
+  <div class="nav">
+    <div style="width:100%">
+      <div class="nav-label">ОБУЧЕНИЕ</div>
+      <button class="active" onclick="showPage('home',this)">⌂ Главная</button>
+      <button onclick="showPage('courses',this)">▤ Курсы</button>
+      <button onclick="showPage('practice',this)">⌘ Практика</button>
+      <button onclick="showPage('prompts',this)">✧ AI Промпты</button>
+      <button onclick="showPage('quiz',this)">◈ Тестирование</button>
+      <div class="nav-label">ПРОФИЛЬ</div>
+      <button onclick="showPage('progress',this)">◷ Мой прогресс</button>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <span class="muted" style="font-size:12px">ТВОЯ ПЛАТФОРМА ОБУЧЕНИЯ</span>
+    <div class="user">👤 Ученик</div>
+  </div>
+
+  <!-- ГЛАВНАЯ -->
+
+  <section class="page active" id="home">
+    <div class="hero">
+      <div class="tag">WELCOME TO VIBE CODING</div>
+      <h1 style="margin-top:20px">
+        Создавай будущее.<br>
+        <span>Начни с нуля.</span>
+      </h1>
+      <p class="subtitle">
+        Освой искусство создания сайтов и приложений
+        с помощью искусственного интеллекта.
+        Без опыта. Без сложного кода. С реальной практикой.
+      </p>
+      <button class="primary" onclick="showPage('courses')">
+        Начать обучение →
+      </button>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <strong id="completed">0/7</strong>
+        <small>Пройдено модулей</small>
+      </div>
+      <div class="stat">
+        <strong id="percent">0%</strong>
+        <small>Общий прогресс</small>
+      </div>
+      <div class="stat">
+        <strong>∞</strong>
+        <small>Возможности</small>
+      </div>
+    </div>
+
+    <h2 class="section-title">Твой образовательный маршрут</h2>
+    <div class="grid">
+      <div class="card
+
+Александр Осташков (17:15):
+">
+        <div class="card-icon">🧠</div>
+        <h3>Основы Vibe Coding</h3>
+        <p>Пойми, как создавать продукты, используя AI и естественный язык.</p>
+        <div class="tag">МОДУЛЬ 01</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">✍️</div>
+        <h3>Работа с промптами</h3>
+        <p>Научись правильно формулировать задачи искусственному интеллекту.</p>
+        <div class="tag">МОДУЛЬ 02</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Создание сайтов</h3>
+        <p>Создавай интерфейсы, лендинги и полноценные веб-страницы.</p>
+        <div class="tag">МОДУЛЬ 03</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🚀</div>
+        <h3>Запуск проекта</h3>
+        <p>Научись тестировать, улучшать и публиковать свои проекты.</p>
+        <div class="tag">МОДУЛЬ 04</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КУРСЫ -->
+
+  <section class="page" id="courses">
+    <h1>Программа <span>обучения</span></h1>
+    <p class="subtitle">7 последовательных модулей от полного новичка до собственного проекта.</p>
+    <div class="content-box">
+      <h3>Общий прогресс</h3>
+      <div class="progress"><div id="courseProgress"></div></div>
+      <p id="coursePercent">0% завершено</p>
+    </div>
+    <h2 class="section-title">Все модули</h2>
+    <div class="lesson-list" id="lessonList"></div>
+  </section>
+
+  <!-- ПРАКТИКА -->
+
+  <section class="page" id="practice">
+    <h1>Твоя <span>практика</span></h1>
+    <p class="subtitle">Здесь ты будешь превращать знания в реальные проекты.</p>
+
+    <div class="content-box">
+      <div class="tag">ЗАДАНИЕ №1</div>
+      <h3 style="margin-top:15px">Создай свой первый лендинг</h3>
+      <p>Представь, что тебе нужно создать сайт для кофейни.</p>
+      <p><b>Требования:</b></p>
+      <p>• Красивый первый экран.</p>
+      <p>• Название и описание кофейни.</p>
+      <p>• Блок с популярными напитками.</p>
+      <p>• Кнопка для оформления заказа.</p>
+      <p>• Адаптация для телефона.</p>
+      <p>Напиши запрос для AI, чтобы он создал этот сайт.</p>
+      <textarea id="practiceText" placeholder="Напиши свой промпт здесь..."></textarea>
+      <button class="primary" onclick="savePractice()">Сохранить задание</button>
+      <p id="practiceFeedback"></p>
+    </div>
+  </section>
+
+  <!-- ПРОМПТЫ -->
+
+  <section class="page" id="prompts">
+    <h1>Библиотека <span>промптов</span></h1>
+    <p class="subtitle">Готовые запросы для создания собственных проектов.</p>
+
+    <div class="content-box">
+      <div class="tag">WEBSITE</div>
+      <h3>Создание современного сайта</h3>
+      <div class="code" id="prompt1">Создай современный адаптивный сайт для моего проекта.
+
+Стиль: минималистичный, премиальный.
+Цвета: тёмный фон, фиолетовые акценты.
+Добавь:
+- Красивый первый экран.
+- Навигацию.
+- Карточки с информацией.
+- Анимации при наведении.
+- Адаптацию под мобильные устройства.
+
+Используй HTML, CSS и JavaScript.
+Сделай дизайн аккуратным и профессиональным.
+Пиши понятный код и объясни структуру.</div>
+      <button class="small-btn" onclick="copyPrompt('prompt1')">Копировать промпт</button>
+    </div>
+
+    <div class="content-box">
+      <div class="tag">IMPROVEMENT</div>
+      <h3>Улучшение дизайна</h3>
+      <div class="code" id="prompt2">Проанализируй мой сайт как опытный UI/UX дизайнер.
+
+Найди проблемы в:
+- Композиции.
+- Типографике.
+- Цветах.
+- Отступах.
+- Мобильной версии.
+
+Предложи конкретные улучшения.
+Не удаляй существующие функции.
+Сначала объясни план изменений, затем внеси их.</div>
+      <button class="small-btn" onclick="copyPrompt('prompt2')">Копировать промпт</button>
+    </div>
+
+    <div class="content-box">
+      <div class="tag">DEBUGGING</div>
+      <h3>Поиск ошибок</h3>
+      <div class="code" id="prompt3">Проверь мой код на ошибки.
+
+Объясни:
+1. В чём проблема.
+2. Почему она появилась.
+3. Как её исправить.
+
+Исправь ошибку, не ломая остальные функции.
+После исправления объясни, что изменилось.</div>
+
+Александр Осташков (17:15):
+<button class="small-btn" onclick="copyPrompt('prompt3')">Копировать промпт</button>
+    </div>
+  </section>
+
+  <!-- ТЕСТ -->
+
+  <section class="page" id="quiz">
+    <h1>Проверь свои <span>знания</span></h1>
+    <p class="subtitle">Небольшой тест по основам Vibe Coding.</p>
+    <div class="content-box">
+      <div class="tag">ВОПРОС 01</div>
+      <h3 style="margin-top:17px">Что такое Vibe Coding?</h3>
+      <button class="quiz-option" onclick="answer(this,false)">Способ быстро печатать код.</button>
+      <button class="quiz-option" onclick="answer(this,true)">Подход к созданию программ с помощью AI и описания задач обычным языком.</button>
+      <button class="quiz-option" onclick="answer(this,false)">Язык программирования.</button>
+      <div class="feedback" id="quizFeedback"></div>
+    </div>
+  </section>
+
+  <!-- ПРОГРЕСС -->
+
+  <section class="page" id="progress">
+    <h1>Твой <span>прогресс</span></h1>
+    <p class="subtitle">Следи за своими достижениями.</p>
+    <div class="content-box">
+      <h3>Обучение</h3>
+      <h1 id="progressNumber" style="margin:15px 0">0%</h1>
+      <div class="progress"><div id="progressBar"></div></div>
+      <p id="progressText">Ты только начинаешь свой путь!</p>
+    </div>
+    <div class="content-box">
+      <h3>Твои достижения</h3>
+      <p id="achievements">Пока нет завершённых модулей. Всё впереди!</p>
+    </div>
+  </section>
+
+  <footer>
+    VIBE ACADEMY © 2026 · LEARN. CREATE. BUILD.
+  </footer>
+</main>
+</div>
+
+<script>
+const modules = [
+  "Что такое Vibe Coding",
+  "Как работает искусственный интеллект",
+  "Искусство создания промптов",
+  "Основы HTML, CSS и JavaScript",
+  "Создание первого сайта",
+  "Работа с ошибками и улучшение проекта",
+  "Публикация собственного продукта"
+];
+
+const descriptions = [
+  "Знакомство с новым подходом к разработке.",
+  "Понимание возможностей и ограничений AI.",
+  "Учимся давать нейросети точные инструкции.",
+  "Знакомимся с фундаментом веб-разработки.",
+  "Создаём свой первый полноценный сайт.",
+  "Учимся тестировать и исправлять ошибки.",
+  "Показываем свой проект всему миру."
+];
+
+let completedModules = JSON.parse(
+  localStorage.getItem("vibeProgress") || "[]"
+);
+
+function showPage(id,btn) {
+  document.querySelectorAll(".page").forEach(p =>
+    p.classList.remove("active")
+  );
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(b =>
+    b.classList.remove("active")
+  );
+  if(btn) btn.classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+  updateProgress();
+}
+
+function renderModules() {
+  const list = document.getElementById("lessonList");
+  list.innerHTML = "";
+
+  modules.forEach((name,i) => {
+    const done = completedModules.includes(i);
+    const item = document.createElement("div");
+    item.className = "lesson";
+
+    const number = document.createElement("div");
+    number.className = "number";
+    number.textContent = done ? "✓" : String(i+1).padStart(2,"0");
+
+    const info = document.createElement("div");
+    info.className = "lesson-info";
+
+    const title = document.createElement("strong");
+    title.textContent = name;
+
+    const desc = document.createElement("p");
+    desc.textContent = descriptions[i];
+
+    info.append(title,desc);
+
+    const btn = document.createElement("button");
+    btn.className = "small-btn";
+    btn.textContent = done ? "Пройдено ✓" : "Завершить";
+
+    btn.onclick = () => {
+      if(completedModules.includes(i)) {
+        completedModules = completedModules.filter(x=>x!==i);
+      } else {
+        completedModules.push(i);
+      }
+      localStorage.setItem(
+        "vibeProgress",
+        JSON.stringify(completedModules)
+      );
+      renderModules();
+      updateProgress();
+    };
+
+    item.append(number,info,btn);
+    list.append(item);
+  });
+}
+
+function updateProgress() {
+  const count = completedModules.length;
+  const percent = Math.round(count/modules.length*100);
+
+  document.getElementById("completed").textContent =
+    count + "
+
+Александр Осташков (17:15):
+/7";
+  document.getElementById("percent").textContent =
+    percent+"%";
+
+  document.getElementById("courseProgress").style.width =
+    percent+"%";
+  document.getElementById("coursePercent").textContent =
+    percent+"% завершено";
+
+  document.getElementById("progressNumber").textContent =
+    percent+"%";
+  document.getElementById("progressBar").style.width =
+    percent+"%";
+
+  document.getElementById("progressText").textContent =
+    percent===100 ? "Поздравляем! Все модули завершены!" :
+    "Продолжай обучение и двигайся к своей цели.";
+
+  document.getElementById("achievements").textContent =
+    count ? "🏆 Завершено модулей: "+count :
+    "Пока нет завершённых модулей. Всё впереди!";
+}
+
+function copyPrompt(id) {
+  const text = document.getElementById(id).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    alert("Промпт скопирован!");
+  }).catch(() => {
+    alert("Не удалось скопировать. Выдели текст вручную.");
+  });
+}
+
+function savePractice() {
+  const text = document.getElementById("practiceText").value;
+  if(!text.trim()) {
+    alert("Сначала напиши свой промпт!");
+    return;
+  }
+  localStorage.setItem("vibePractice",text);
+  document.getElementById("practiceFeedback").textContent =
+    "✓ Твоё задание сохранено!";
+}
+
+function answer(btn,correct) {
+  const feedback = document.getElementById("quizFeedback");
+  if(correct) {
+    feedback.textContent = "✓ Правильно! Ты отлично понял концепцию.";
+    feedback.style.color = "#66dfac";
+  } else {
+    feedback.textContent = "Попробуй ещё раз. Подумай, какую роль здесь играет AI.";
+    feedback.style.color = "#ff9c9c";
+  }
+}
+
+document.getElementById("practiceText").value =
+  localStorage.getItem("vibePractice") || "";
+
+renderModules();
+updateProgress();
+</script>
+</body>
+</html>
